@@ -1,0 +1,2208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>who’s cooking · Sandstone Peak Sunrise</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=DM+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #0b0e22;
+        --night: #161a3d;
+        --dusk: #3b2a5c;
+        --rose: #ff6f8e;
+        --sun: #ffc15a;
+        --text: #eef0ff;
+        --mute: #9aa0c8;
+        --card: rgba(255, 255, 255, 0.06);
+        --line: rgba(255, 255, 255, 0.14);
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--ink);
+        color: var(--text);
+        font:
+          400 17px/1.6 "DM Sans",
+          system-ui,
+          sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Bricolage Grotesque", "Arial Black", sans-serif;
+        line-height: 1;
+        margin: 0;
+        letter-spacing: -0.02em;
+      }
+      section {
+        padding: 96px 22px;
+        max-width: 960px;
+        margin: 0 auto;
+        position: relative;
+      }
+      h2 {
+        font-size: clamp(34px, 6vw, 60px);
+        margin-bottom: 12px;
+      }
+      .lead {
+        color: var(--mute);
+        max-width: 52ch;
+        margin: 0 0 40px;
+      }
+      /* hero */
+      .hero {
+        min-height: 100svh;
+        max-width: none;
+        padding: 0;
+        display: flex;
+        align-items: flex-end;
+        overflow: hidden;
+        background: linear-gradient(
+          #0b0e22 0%,
+          #2a2152 55%,
+          #8a3d6a 80%,
+          #ff8a5b 100%
+        );
+        background-size: 100% 220%;
+        background-position: 0 0;
+        animation: dawn 9s ease-out forwards;
+      }
+      @keyframes dawn {
+        to {
+          background-position: 0 100%;
+        }
+      }
+      .stars {
+        position: absolute;
+        inset: 0;
+        animation: fade 9s ease-out forwards;
+      }
+      @keyframes fade {
+        to {
+          opacity: 0.05;
+        }
+      }
+      .stars i {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        border-radius: 50%;
+        background: #fff;
+        animation: tw 3s infinite ease-in-out;
+      }
+      @keyframes tw {
+        50% {
+          opacity: 0.2;
+        }
+      }
+      .sun {
+        position: absolute;
+        right: 7%;
+        bottom: 24%;
+        width: min(36vw, 240px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: radial-gradient(circle, #fff6c9, var(--sun) 55%, #ff9a5a);
+        box-shadow: 0 0 120px 40px rgba(255, 170, 90, 0.45);
+        transform: translateY(70%);
+        animation: rise 9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+      }
+      @keyframes rise {
+        to {
+          transform: translateY(-25%);
+        }
+      }
+      .ridge {
+        position: absolute;
+        left: -5%;
+        right: -5%;
+        bottom: 0;
+        width: 110%;
+        height: auto;
+        display: block;
+      }
+      .hero-copy {
+        position: relative;
+        z-index: 3;
+        padding: 0 22px 14vh;
+        width: 100%;
+        max-width: 960px;
+        margin: 0 auto;
+        align-self: flex-start;
+        padding-top: 18vh;
+      }
+      .hero h1 {
+        font-size: clamp(46px, 10.5vw, 112px);
+        font-weight: 800;
+      }
+      .hero h1 span {
+        display: block;
+        font:
+          500 clamp(19px, 3.2vw, 32px)/1.25 "Bricolage Grotesque",
+          sans-serif;
+        color: var(--sun);
+        margin-top: 0.7em;
+        letter-spacing: 0;
+        max-width: 20ch;
+      }
+      .hero h1 em {
+        font-style: normal;
+        display: inline-block;
+        color: var(--rose);
+        font-weight: 800;
+      }
+      .hk {
+        opacity: 0;
+        transition: opacity 0.6s 3.2s;
+      }
+      .go .hk {
+        opacity: 1;
+      }
+      @keyframes wob {
+        from {
+          transform: rotate(-3deg) scale(1);
+        }
+        to {
+          transform: rotate(3deg) scale(1.08);
+        }
+      }
+      .joke {
+        margin: 18px 0 0;
+        max-width: 46ch;
+        color: var(--text);
+        font-size: 16px;
+        text-shadow: 0 1px 12px rgba(11, 14, 34, 0.7);
+      }
+      .add {
+        display: flex;
+        gap: 10px;
+        margin-top: 16px;
+        flex-wrap: wrap;
+      }
+      .add input {
+        flex: 1;
+        min-width: 200px;
+        padding: 13px 18px;
+        border-radius: 99px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--text);
+        font: inherit;
+      }
+      .add input:focus-visible {
+        outline: 3px solid var(--rose);
+        outline-offset: 2px;
+      }
+      .add button {
+        padding: 13px 24px;
+        border-radius: 99px;
+        border: 0;
+        background: linear-gradient(90deg, var(--rose), var(--sun));
+        color: #1a1030;
+        font: 800 16px "Bricolage Grotesque";
+        cursor: pointer;
+      }
+      .hint {
+        color: var(--mute);
+        font-size: 14px;
+        margin: 10px 0 0;
+        min-height: 1.4em;
+      }
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 28px;
+      }
+      .pills b {
+        font-weight: 500;
+        border: 1px solid var(--line);
+        background: rgba(11, 14, 34, 0.45);
+        backdrop-filter: blur(8px);
+        padding: 8px 16px;
+        border-radius: 99px;
+        font-size: 15px;
+      }
+      .cue {
+        position: absolute;
+        z-index: 3;
+        bottom: 18px;
+        left: 50%;
+        width: 2px;
+        height: 40px;
+        background: linear-gradient(var(--text), transparent);
+        animation: cue 2s infinite;
+      }
+      @keyframes cue {
+        0% {
+          transform: scaleY(0);
+          transform-origin: top;
+        }
+        60% {
+          transform: scaleY(1);
+          transform-origin: top;
+        }
+        100% {
+          transform: scaleY(1);
+          opacity: 0;
+        }
+      }
+      /* sunrise tint: fades in as the sun comes up */
+      .glow {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        background:
+          radial-gradient(
+            ellipse 120% 75% at 80% 78%,
+            rgba(255, 150, 50, 0.85),
+            rgba(255, 115, 45, 0.45) 40%,
+            transparent 75%
+          ),
+          linear-gradient(
+            transparent 20%,
+            rgba(255, 120, 50, 0.35) 55%,
+            rgba(255, 150, 60, 0.75) 100%
+          );
+        animation: glow 9s ease-in forwards;
+      }
+      @keyframes glow {
+        35% {
+          opacity: 0.15;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      /* road timeline */
+      .road {
+        position: relative;
+        padding-left: 64px;
+      }
+      .road::before {
+        content: "";
+        position: absolute;
+        left: 21px;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        border-radius: 4px;
+        background: repeating-linear-gradient(
+          var(--line) 0 14px,
+          transparent 14px 26px
+        );
+      }
+      .road .fill {
+        position: absolute;
+        left: 21px;
+        top: 0;
+        width: 4px;
+        border-radius: 4px;
+        background: linear-gradient(var(--rose), var(--sun));
+        height: 0;
+      }
+      .car {
+        position: absolute;
+        left: 8px;
+        top: 0;
+        width: 30px;
+        height: 30px;
+        font-size: 24px;
+        line-height: 30px;
+        text-align: center;
+        transform: translateY(-4px);
+      }
+      .stop {
+        position: relative;
+        margin-bottom: 34px;
+        padding: 20px 22px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        border-radius: 18px;
+      }
+      .stop::before {
+        content: "";
+        position: absolute;
+        left: -52px;
+        top: 26px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--ink);
+        border: 3px solid var(--mute);
+        transition: 0.4s;
+      }
+      .stop.on::before {
+        border-color: var(--sun);
+        background: var(--sun);
+        box-shadow: 0 0 18px var(--sun);
+      }
+      .stop time {
+        font: 500 14px "DM Sans";
+        color: var(--sun);
+      }
+      .stop h3 {
+        font-size: 26px;
+        margin: 4px 0 6px;
+      }
+      .stop p {
+        margin: 0;
+        color: var(--mute);
+      }
+      .stop.big {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 111, 142, 0.2),
+          rgba(255, 193, 90, 0.18)
+        );
+        border-color: rgba(255, 193, 90, 0.5);
+      }
+      /* loop */
+      .loop {
+        display: grid;
+        gap: 28px;
+        grid-template-columns: 1fr;
+        align-items: center;
+      }
+      @media (min-width: 760px) {
+        .loop {
+          grid-template-columns: 1.1fr 1fr;
+        }
+      }
+      .loop svg {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      .path {
+        fill: none;
+        stroke-width: 5;
+        stroke-linecap: round;
+        stroke-dasharray: var(--len, 900);
+        stroke-dashoffset: var(--len, 900);
+      }
+      .go .path {
+        animation: draw 3.2s ease-in-out forwards;
+      }
+      .go .p2 {
+        animation-delay: 3.2s;
+      }
+      @keyframes draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      .legs div {
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .legs strong {
+        font: 800 24px "Bricolage Grotesque";
+        display: block;
+      }
+      .legs .up strong {
+        color: var(--rose);
+      }
+      .legs .dn strong {
+        color: var(--sun);
+      }
+      /* money */
+      .money {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+      .money div {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 22px;
+        background: var(--card);
+      }
+      .money small {
+        color: var(--mute);
+        display: block;
+      }
+      .money b {
+        font: 800 40px "Bricolage Grotesque";
+        display: block;
+        margin: 4px 0;
+      }
+      .money .total {
+        background: linear-gradient(135deg, var(--rose), var(--sun));
+        color: #1a1030;
+        border: 0;
+      }
+      .money .total small {
+        color: #3b2a40;
+      }
+      /* checklist */
+      .list {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      }
+      .list label {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        cursor: pointer;
+        background: var(--card);
+        transition: 0.25s;
+      }
+      .list input {
+        appearance: none;
+        width: 22px;
+        height: 22px;
+        border-radius: 7px;
+        border: 2px solid var(--mute);
+        flex: none;
+        display: grid;
+        place-items: center;
+        transition: 0.25s;
+      }
+      .list input:checked {
+        background: var(--sun);
+        border-color: var(--sun);
+      }
+      .list input:checked::after {
+        content: "✓";
+        color: #1a1030;
+        font-weight: 800;
+        font-size: 14px;
+      }
+      .list label:has(input:checked) {
+        opacity: 0.5;
+        text-decoration: line-through;
+      }
+      .list input:focus-visible {
+        outline: 3px solid var(--rose);
+        outline-offset: 2px;
+      }
+      .prog {
+        height: 8px;
+        border-radius: 8px;
+        background: var(--line);
+        margin: 0 0 22px;
+        overflow: hidden;
+      }
+      .prog i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, var(--rose), var(--sun));
+        transition: width 0.4s;
+      }
+      a.btn {
+        display: inline-block;
+        margin: 6px 10px 0 0;
+        padding: 13px 22px;
+        border-radius: 99px;
+        border: 1px solid var(--line);
+        color: var(--text);
+        text-decoration: none;
+        background: var(--card);
+      }
+      a.btn:hover,
+      a.btn:focus-visible {
+        border-color: var(--sun);
+        color: var(--sun);
+      }
+      footer {
+        text-align: center;
+        color: var(--mute);
+        padding: 60px 22px 90px;
+        font-size: 15px;
+      }
+      .rv {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.8s,
+          transform 0.8s;
+      }
+      .rv.in {
+        opacity: 1;
+        transform: none;
+      }
+      .cloud {
+        position: absolute;
+        z-index: 1;
+        height: 44px;
+        width: 200px;
+        border-radius: 50%;
+        background: rgba(255, 200, 220, 0.22);
+        filter: blur(18px);
+        animation: drift linear infinite;
+      }
+      @keyframes drift {
+        from {
+          transform: translateX(-260px);
+        }
+        to {
+          transform: translateX(110vw);
+        }
+      }
+      .shoot {
+        position: absolute;
+        z-index: 1;
+        width: 120px;
+        height: 2px;
+        background: linear-gradient(90deg, #fff, transparent);
+        opacity: 0;
+        transform: rotate(25deg);
+        animation: shoot 7s infinite;
+      }
+      @keyframes shoot {
+        0% {
+          opacity: 0;
+          transform: translate(0, 0) rotate(25deg);
+        }
+        3% {
+          opacity: 1;
+        }
+        12% {
+          opacity: 0;
+          transform: translate(260px, 120px) rotate(25deg);
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+      .bird {
+        position: absolute;
+        z-index: 2;
+        font-size: 18px;
+        color: #1a1030;
+        animation: fly linear infinite;
+        opacity: 0.8;
+      }
+      @keyframes fly {
+        from {
+          transform: translate(-40px, 0);
+        }
+        50% {
+          transform: translate(50vw, -30px);
+        }
+        to {
+          transform: translate(110vw, 10px);
+        }
+      }
+      .hikers {
+        position: absolute;
+        z-index: 2;
+        left: 0;
+        right: 0;
+        bottom: 6%;
+        height: 30px;
+        pointer-events: none;
+      }
+      .hikers i {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 5px;
+        height: 16px;
+        border-radius: 3px;
+        background: #05060f;
+        animation: walk 28s linear infinite;
+      }
+      .hikers i::before {
+        content: "";
+        position: absolute;
+        top: -6px;
+        left: -1px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #05060f;
+        box-shadow: 0 0 14px 6px rgba(255, 235, 160, 0.85);
+      }
+      @keyframes walk {
+        0% {
+          transform: translateX(-5vw);
+        }
+        25% {
+          transform: translateX(25vw) translateY(-4px);
+        }
+        50% {
+          transform: translateX(52vw) translateY(0);
+        }
+        75% {
+          transform: translateX(80vw) translateY(-5px);
+        }
+        100% {
+          transform: translateX(108vw);
+        }
+      }
+      .count {
+        display: flex;
+        gap: 10px;
+        margin-top: 22px;
+        flex-wrap: wrap;
+      }
+      .count div {
+        min-width: 74px;
+        text-align: center;
+        padding: 10px 12px;
+        border-radius: 16px;
+        background: rgba(11, 14, 34, 0.55);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--line);
+      }
+      .count b {
+        display: block;
+        font: 800 32px "Bricolage Grotesque";
+        color: var(--sun);
+        font-variant-numeric: tabular-nums;
+      }
+      .count small {
+        font-size: 12px;
+        color: var(--mute);
+      }
+      .cap {
+        margin: 22px 0 -10px;
+        color: var(--text);
+        font-size: 15px;
+      }
+      .marq {
+        overflow: hidden;
+        white-space: nowrap;
+        background: linear-gradient(90deg, var(--rose), var(--sun));
+        color: #1a1030;
+        padding: 14px 0;
+        font: 800 26px "Bricolage Grotesque";
+        transform: rotate(-1.2deg);
+        margin: -20px -10px 0;
+        position: relative;
+        z-index: 5;
+      }
+      .marq span {
+        display: inline-block;
+        animation: mq 22s linear infinite;
+      }
+      @keyframes mq {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .stop {
+        transition:
+          transform 0.3s,
+          border-color 0.3s;
+      }
+      .stop:hover {
+        transform: translateX(8px) rotate(-0.4deg);
+        border-color: var(--sun);
+      }
+      .stop .em {
+        position: absolute;
+        right: 18px;
+        top: 12px;
+        font-size: 40px;
+        animation: bob 3s ease-in-out infinite;
+      }
+      @keyframes bob {
+        50% {
+          transform: translateY(-8px) rotate(6deg);
+        }
+      }
+      .rays {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 900px;
+        height: 900px;
+        margin: -450px;
+        background: repeating-conic-gradient(
+          from 0deg,
+          rgba(255, 193, 90, 0.16) 0 6deg,
+          transparent 6deg 18deg
+        );
+        border-radius: 50%;
+        animation: spin 60s linear infinite;
+        -webkit-mask: radial-gradient(circle, #000 5%, transparent 65%);
+        mask: radial-gradient(circle, #000 5%, transparent 65%);
+        pointer-events: none;
+        z-index: 0;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .money,
+      .loop,
+      .list,
+      .prog,
+      .road {
+        position: relative;
+        z-index: 1;
+      }
+      #conf {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 50;
+      }
+      .money b.n {
+        font-variant-numeric: tabular-nums;
+      }
+      .bubbles {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 4;
+        overflow: hidden;
+      }
+      .bub {
+        position: absolute;
+        bottom: -220px;
+        border-radius: 50%;
+        opacity: 0.4;
+        filter: blur(5px);
+        mix-blend-mode: screen;
+        animation: bub var(--d) linear infinite;
+        animation-delay: var(--dl);
+      }
+      @keyframes bub {
+        0% {
+          transform: translate(0, 0) scale(0.8);
+        }
+        50% {
+          transform: translate(var(--sw), -65vh) scale(1.12);
+        }
+        100% {
+          transform: translate(0, -135vh) scale(0.9);
+        }
+      }
+      .wx {
+        max-width: 640px;
+        border-radius: 24px;
+        overflow: hidden;
+        background: #1b1840;
+        border: 1px solid var(--line);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        color: #fff;
+      }
+      .wx-top {
+        padding: 26px 28px 22px;
+        background: linear-gradient(160deg, #2a2152, #6a3a7a 60%, #c0587a);
+      }
+      .wx-now {
+        font:
+          400 clamp(60px, 12vw, 84px)/1 "DM Sans",
+          sans-serif;
+        margin: 54px 0 8px;
+      }
+      .wx-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 16px;
+        flex-wrap: wrap;
+      }
+      .wx-bot {
+        background: #1b1840;
+        padding: 6px 0 22px;
+      }
+      .wxg {
+        position: relative;
+        height: 130px;
+      }
+      .wxg svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .wxg span {
+        position: absolute;
+        transform: translateX(-50%);
+        font-size: clamp(16px, 3.6vw, 24px);
+      }
+      .wx-days {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        text-align: center;
+        margin-top: 8px;
+        font-size: clamp(14px, 3.2vw, 20px);
+      }
+      .wx-days div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      .wx-tm {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: #241f52;
+        border-top: 1px solid var(--line);
+      }
+      .wx-tm div {
+        padding: 14px 28px;
+      }
+      .wx-tm div + div {
+        border-left: 1px solid var(--line);
+      }
+      .wx-tm small {
+        display: block;
+        color: var(--mute);
+        font-size: 13px;
+      }
+      .wx-tm b {
+        font:
+          800 clamp(20px, 4.5vw, 28px) "Bricolage Grotesque",
+          sans-serif;
+      }
+      .wx-tm div + div b {
+        color: var(--sun);
+      }
+      .wx-days svg {
+        color: var(--sun);
+      }
+      .wx-h {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 15px;
+      }
+      .live {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px;
+        border-radius: 99px;
+        background: rgba(0, 0, 0, 0.28);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+      }
+      .live i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #7a7fa8;
+      }
+      .live.on i {
+        background: #5be3c4;
+        animation: pulse 1.6s infinite;
+      }
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(91, 227, 196, 0.7);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(91, 227, 196, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(91, 227, 196, 0);
+        }
+      }
+      .wx-main {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 26px;
+      }
+      .wx-top .wx-now {
+        margin: 0;
+        background: linear-gradient(180deg, #fff, #ffd29a);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .wx-ic svg {
+        width: 72px;
+        height: 72px;
+        color: var(--sun);
+        filter: drop-shadow(0 0 14px rgba(255, 193, 90, 0.6));
+      }
+      .wx-ic svg.k-sun {
+        animation: spin 40s linear infinite;
+      }
+      .wx-cond {
+        font-size: 20px;
+        font-weight: 500;
+        margin-top: 6px;
+      }
+      .wx-vibe {
+        margin-top: 8px;
+        color: #ffe3c2;
+        font-size: 15px;
+        min-height: 1.4em;
+      }
+      .wx-hike {
+        padding: 16px 22px 18px;
+        background: #201c4b;
+        border-top: 1px solid var(--line);
+      }
+      .wx-ht {
+        font-size: 13px;
+        color: var(--mute);
+        margin-bottom: 10px;
+      }
+      .wx-hg {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+      .wx-hg div {
+        text-align: center;
+        padding: 10px 4px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.07);
+      }
+      .wx-hg small {
+        display: block;
+        color: var(--mute);
+        font-size: 12px;
+      }
+      .wx-hg b {
+        display: block;
+        font:
+          800 clamp(18px, 4.5vw, 24px) "Bricolage Grotesque",
+          sans-serif;
+        margin: 2px 0;
+      }
+      .wx-hg em {
+        font-style: normal;
+        font-size: 11px;
+        color: var(--mute);
+      }
+      .wx-now-g {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .wx-now-g div {
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(0, 0, 0, 0.22);
+      }
+      .wx-now-g small {
+        display: block;
+        font-size: 12px;
+        opacity: 0.8;
+      }
+      .wx-now-g b {
+        font-weight: 500;
+        font-size: 15px;
+      }
+      .wx-top .wx-now .c {
+        font-size: 0.42em;
+        margin-left: 14px;
+      }
+      .wx-hg i {
+        display: block;
+        font-style: normal;
+        font-size: 14px;
+        margin-bottom: 3px;
+      }
+      .wx-days small {
+        font-size: 12px;
+        color: var(--mute);
+      }
+      .wxn {
+        color: var(--mute);
+        font-size: 15px;
+        max-width: 60ch;
+        margin: 18px 0 0;
+      }
+      .stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 0 0 22px;
+      }
+      .stats span {
+        border: 1px solid var(--line);
+        background: var(--card);
+        padding: 8px 16px;
+        border-radius: 99px;
+        font-size: 15px;
+      }
+      .prof {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.05),
+          rgba(255, 255, 255, 0.02)
+        );
+        padding: 14px 8px 6px;
+      }
+      .prof svg {
+        display: block;
+        min-width: 720px;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      .prof text {
+        font-family: "DM Sans", sans-serif;
+        fill: #eef0ff;
+        font-size: 13px;
+      }
+      .prof text.t2 {
+        fill: #9aa0c8;
+        font-size: 12px;
+      }
+      .prof text.gold {
+        fill: #ffc15a;
+      }
+      .prof text.rose {
+        fill: #ff6f8e;
+      }
+      .legend {
+        display: flex;
+        gap: 8px 18px;
+        flex-wrap: wrap;
+        font-size: 14px;
+        color: var(--mute);
+        margin: 12px 4px 0;
+      }
+      .legend i {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-right: 6px;
+        background: #eef0ff;
+      }
+      .legend i.g {
+        background: var(--sun);
+        box-shadow: 0 0 8px var(--sun);
+      }
+      .map {
+        margin-top: 36px;
+      }
+      .map h3 {
+        font-size: 26px;
+        margin-bottom: 6px;
+      }
+      .map p {
+        margin: 0 0 14px;
+        color: var(--mute);
+      }
+      .map strong {
+        color: var(--text);
+        font-weight: 500;
+      }
+      .map iframe {
+        display: block;
+        width: 100%;
+        height: 420px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        margin-bottom: 8px;
+      }
+      .links {
+        margin-top: 30px;
+      }
+      .links h3 {
+        font-size: 26px;
+        margin-bottom: 12px;
+      }
+      .sky small {
+        display: block;
+        margin-top: 2px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bubbles {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01s !important;
+          animation-delay: 0s !important;
+          transition: none !important;
+        }
+        .rv {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="stars" id="stars"></div>
+      <div class="glow" aria-hidden="true"></div>
+      <div class="shoot" style="left: 12%; top: 8%"></div>
+      <div
+        class="shoot"
+        style="left: 55%; top: 4%; animation-delay: 3.5s"
+      ></div>
+      <div class="cloud" style="top: 30%; animation-duration: 70s"></div>
+      <div
+        class="cloud"
+        style="
+          top: 42%;
+          width: 300px;
+          animation-duration: 95s;
+          animation-delay: -30s;
+        "
+      ></div>
+      <div
+        class="cloud"
+        style="top: 22%; animation-duration: 120s; animation-delay: -60s"
+      ></div>
+      <div
+        class="bird"
+        style="top: 36%; animation-duration: 30s; animation-delay: 6s"
+      >
+        ⌄ ⌄
+      </div>
+      <div
+        class="bird"
+        style="
+          top: 46%;
+          animation-duration: 38s;
+          animation-delay: 12s;
+          font-size: 14px;
+        "
+      >
+        ⌄
+      </div>
+      <div class="sun" id="sun"></div>
+      <svg
+        class="ridge"
+        viewBox="0 0 1200 320"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 230 L140 170 L260 215 L400 120 L520 190 L640 90 L760 180 L900 130 L1040 200 L1200 150 V320 H0Z"
+          fill="#3a2350"
+          opacity=".7"
+        />
+        <path
+          d="M0 270 L120 230 L300 265 L470 190 L560 240 L700 170 L720 175 L880 250 L1040 215 L1200 262 V320 H0Z"
+          fill="#0b0e22"
+        />
+      </svg>
+      <div class="hikers">
+        <i style="animation-delay: 0s"></i><i style="animation-delay: -1.2s"></i
+        ><i style="animation-delay: -2.4s"></i
+        ><i style="animation-delay: -3.8s"></i
+        ><i style="animation-delay: -5s"></i
+        ><i style="animation-delay: -6.5s"></i>
+      </div>
+      <div class="hero-copy">
+        <h1>
+          who’s<br />cooking<span
+            >what’s up gang… we’re about to do some
+            <em>CWAAAZZYY</em> stuff</span
+          >
+        </h1>
+        <p class="joke">
+          Sunday, Dec 6. We leave at 2:30 am, climb Sandstone Peak by headlamp,
+          and watch the sunrise from the highest point in the Santa Monica
+          Mountains. Sleep is for people who aren’t about to have a great story.
+        </p>
+        <div class="pills">
+          <b>Top by 6:00 am (no, really)</b><b>2 hr trek · zero regrets</b
+          ><b>9–12 gremlins · 2 cars</b>
+        </div>
+        <p class="cap" id="cap">Countdown to questionable decisions</p>
+        <div class="count" id="count">
+          <div><b id="cd">0</b><small>days</small></div>
+          <div><b id="ch">0</b><small>hours</small></div>
+          <div><b id="cm">0</b><small>min</small></div>
+          <div><b id="cs">0</b><small>sec</small></div>
+        </div>
+      </div>
+      <div class="cue"></div>
+    </header>
+    <div class="marq" aria-hidden="true"><span id="mq"></span></div>
+    <canvas id="conf"></canvas>
+    <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+
+    <section class="rv">
+      <h2>The night run</h2>
+      <p class="lead">
+        Early start, long road, golden payoff. Here’s how the morning flows.
+      </p>
+      <div class="road" id="road">
+        <div class="fill" id="fill"></div>
+        <div class="car" id="car">🚗</div>
+        <div class="stop">
+          <span class="em">🚗</span><time>2:30 am</time>
+          <h3>Wheels roll</h3>
+          <p>
+            Everyone in the car. Wake-up call goes out early, so no one’s late.
+          </p>
+        </div>
+        <div class="stop">
+          <span class="em">🌙</span><time>2:30 → 4:00 am</time>
+          <h3>1.5 hr drive</h3>
+          <p>
+            Two cars from LA to the Sandstone Peak trailhead. Sleep, snacks,
+            playlists.
+          </p>
+        </div>
+        <div class="stop">
+          <span class="em">🔦</span><time>4:00 am</time>
+          <h3>Boots on, torches on</h3>
+          <p>
+            Park at the trailhead. Parking is free ($0). Headlamps and layers.
+          </p>
+        </div>
+        <div class="stop big">
+          <span class="em">🥾</span><time>4:00 → 6:00 am</time>
+          <h3>2 hr trek up</h3>
+          <p>Climb in the dark, stars overhead, group together.</p>
+        </div>
+        <div class="stop big" id="top">
+          <span class="em">🌄</span><time>6:00 am</time>
+          <h3>Be at the top</h3>
+          <p>Sunrise. This is why we’re here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rv sky">
+      <h2>Sunday’s sky</h2>
+      <p class="lead">
+        Live forecast for Sandstone Peak in °F and °C. Weather changes, so peek
+        again before you leave.
+      </p>
+      <div class="wx">
+        <div class="wx-top">
+          <div class="wx-h">
+            <span class="live" id="wxl"><i></i><b id="wxlt">Connecting</b></span
+            ><span>Sandstone Peak, Malibu, CA</span>
+          </div>
+          <div class="wx-main">
+            <div class="wx-now" id="wxn">--°</div>
+            <div class="wx-ic" id="wxi"></div>
+          </div>
+          <div class="wx-cond" id="wxc">Fetching live weather</div>
+          <div class="wx-vibe" id="wxv"></div>
+          <div class="wx-now-g" id="wxg2"></div>
+        </div>
+        <div class="wx-hike">
+          <div class="wx-ht">
+            Hike hours · <span id="wxd0">Sun, Dec 6</span>
+          </div>
+          <div class="wx-hg" id="wxh"></div>
+        </div>
+        <div class="wx-tm">
+          <div><small>Hike day, low / high</small><b id="wxt">--</b></div>
+          <div><small>Hike day sunrise</small><b id="wxr">--</b></div>
+        </div>
+        <div class="wx-bot">
+          <div class="wxg" id="wxg">
+            <svg
+              id="wxsvg"
+              viewBox="0 0 700 130"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            ></svg>
+          </div>
+          <div class="wx-days" id="wxd"></div>
+        </div>
+      </div>
+      <p class="wxn" id="wxsrc"></p>
+      <a
+        class="btn"
+        href="https://www.google.com/search?q=weather+12869+Yerba+Buena+Rd+Malibu+CA+90265"
+        target="_blank"
+        rel="noopener"
+        >Compare with Google weather</a
+      >
+    </section>
+
+    <section class="rv" id="loopsec">
+      <h2>The trail</h2>
+      <p class="lead">
+        Parking lot to the gate, up the Backbone Trail to the top, then down the
+        Mishe Mokwa Trail back to the car.
+      </p>
+      <div class="stats">
+        <span>~6.1 mi loop</span><span>Top: 3,111 ft</span
+        ><span>~1,100 to 1,300 ft gain</span
+        ><span>3 to 3.5 hr (full loop)</span>
+      </div>
+      <div class="prof">
+        <svg
+          viewBox="0 0 800 360"
+          role="img"
+          aria-label="Elevation profile: parking lot, up the Backbone Trail to Sandstone Peak, down the Mishe Mokwa Trail"
+        >
+          <defs>
+            <linearGradient id="pf" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffc15a" stop-opacity=".22" />
+              <stop offset="1" stop-color="#ff6f8e" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M80 294 L113 250 C150 225 185 190 215 150 C232 128 242 112 256 90 C290 110 310 140 333 155 L388 166 C440 185 500 235 553 242 C565 236 570 228 575 226 C615 235 640 262 696 262 C720 268 735 285 751 294 L751 300 L80 300 Z"
+            fill="url(#pf)"
+          />
+          <line
+            x1="40"
+            y1="300"
+            x2="751"
+            y2="300"
+            stroke="rgba(255,255,255,.18)"
+          />
+          <line
+            x1="40"
+            y1="294"
+            x2="80"
+            y2="294"
+            stroke="#9aa0c8"
+            stroke-width="3"
+            stroke-dasharray="4 5"
+            stroke-linecap="round"
+          />
+          <path
+            class="path p1"
+            id="p1"
+            d="M80 294 L113 250 C150 225 185 190 215 150 C232 128 242 112 256 90"
+            stroke="#ff6f8e"
+            stroke-linejoin="round"
+          />
+          <path
+            class="path p2"
+            id="p2"
+            d="M256 90 C290 110 310 140 333 155 L388 166 C440 185 500 235 553 242 C565 236 570 228 575 226 C615 235 640 262 696 262 C720 268 735 285 751 294"
+            stroke="#ffc15a"
+            stroke-linejoin="round"
+          />
+          <line
+            x1="190"
+            y1="300"
+            x2="190"
+            y2="306"
+            stroke="rgba(255,255,255,.3)"
+          />
+          <text class="t2" x="190" y="354" text-anchor="middle">1 mi</text>
+          <line
+            x1="300"
+            y1="300"
+            x2="300"
+            y2="306"
+            stroke="rgba(255,255,255,.3)"
+          />
+          <text class="t2" x="300" y="354" text-anchor="middle">2 mi</text>
+          <line
+            x1="410"
+            y1="300"
+            x2="410"
+            y2="306"
+            stroke="rgba(255,255,255,.3)"
+          />
+          <text class="t2" x="410" y="354" text-anchor="middle">3 mi</text>
+          <line
+            x1="520"
+            y1="300"
+            x2="520"
+            y2="306"
+            stroke="rgba(255,255,255,.3)"
+          />
+          <text class="t2" x="520" y="354" text-anchor="middle">4 mi</text>
+          <line
+            x1="630"
+            y1="300"
+            x2="630"
+            y2="306"
+            stroke="rgba(255,255,255,.3)"
+          />
+          <text class="t2" x="630" y="354" text-anchor="middle">5 mi</text>
+          <line
+            x1="740"
+            y1="300"
+            x2="740"
+            y2="306"
+            stroke="rgba(255,255,255,.3)"
+          />
+          <text class="t2" x="740" y="354" text-anchor="middle">6 mi</text>
+          <text class="rose" x="30" y="186" style="font-weight: 500">
+            Up: Backbone Trail
+          </text>
+          <text class="gold" x="470" y="124" style="font-weight: 500">
+            Down: Mishe Mokwa Trail
+          </text>
+          <circle cx="40" cy="294" r="6" fill="#eef0ff" />
+          <text x="8" y="322">Parking lot</text>
+          <text class="t2" x="8" y="338">2,030 ft</text>
+          <circle cx="80" cy="294" r="6" fill="#eef0ff" />
+          <text x="96" y="322">Trail start</text>
+          <text class="t2" x="96" y="338">the gate</text>
+          <circle cx="113" cy="250" r="6" fill="#eef0ff" />
+          <text class="t2" x="100" y="236" text-anchor="end">
+            0.3 mi junction
+          </text>
+          <circle cx="256" cy="90" r="10" fill="#ffc15a" />
+          <text x="256" y="58" text-anchor="middle" style="font-weight: 700">
+            Sandstone Peak
+          </text>
+          <text class="gold" x="256" y="74" text-anchor="middle">3,111 ft</text>
+          <circle cx="333" cy="155" r="8" fill="#ffc15a" />
+          <text x="346" y="128">Inspiration Point</text>
+          <text class="t2" x="346" y="143">~2,766 ft</text>
+          <circle cx="388" cy="166" r="8" fill="#ffc15a" />
+          <text x="380" y="194" text-anchor="end">Mishe Mokwa junction</text>
+          <text class="t2" x="380" y="209" text-anchor="end">
+            Egyptian Rock view
+          </text>
+          <circle cx="553" cy="242" r="8" fill="#ffc15a" />
+          <text x="553" y="270" text-anchor="middle">Split Rock</text>
+          <circle cx="575" cy="226" r="8" fill="#ffc15a" />
+          <text x="590" y="200" text-anchor="middle">Balanced Rock views</text>
+          <circle cx="696" cy="262" r="6" fill="#eef0ff" />
+          <text class="t2" x="696" y="244" text-anchor="middle">
+            Mishe Mokwa trailhead
+          </text>
+          <circle cx="751" cy="294" r="6" fill="#eef0ff" />
+          <text x="792" y="322" text-anchor="end">Back at the car</text>
+          <text class="t2" x="792" y="338" text-anchor="end">~6.1 mi</text>
+          <circle
+            class="hk"
+            r="6"
+            fill="#fff6c9"
+            style="filter: drop-shadow(0 0 8px #ffc15a)"
+          >
+            <animateMotion
+              dur="16s"
+              repeatCount="indefinite"
+              path="M80 294 L113 250 C150 225 185 190 215 150 C232 128 242 112 256 90 C290 110 310 140 333 155 L388 166 C440 185 500 235 553 242 C565 236 570 228 575 226 C615 235 640 262 696 262 C720 268 735 285 751 294"
+            />
+          </circle>
+        </svg>
+      </div>
+      <div class="legend">
+        <span><i class="g"></i>Scenic view</span
+        ><span><i></i>Junction or trailhead</span
+        ><span
+          >Mile marks are approximate. Elevations are shown only where a
+          published source gave one, and the line between them is a
+          sketch.</span
+        >
+      </div>
+
+      <div class="map">
+        <h3>Lorenzo → trailhead</h3>
+        <p>
+          Parking lot and trail start:
+          <strong>12869 Yerba Buena Rd, Malibu, CA 90265</strong>
+        </p>
+        <iframe
+          title="Google Maps driving route from The Lorenzo to the Sandstone Peak trailhead"
+          src="https://www.google.com/maps?saddr=The+Lorenzo%2C+325+W+Adams+Blvd%2C+Los+Angeles%2C+CA+90007&amp;daddr=12869+Yerba+Buena+Rd%2C+Malibu%2C+CA+90265&amp;output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+        <a
+          class="btn"
+          href="https://www.google.com/maps/dir/?api=1&amp;origin=The+Lorenzo%2C+325+W+Adams+Blvd%2C+Los+Angeles%2C+CA+90007&amp;destination=12869+Yerba+Buena+Rd%2C+Malibu%2C+CA+90265&amp;travelmode=driving"
+          target="_blank"
+          rel="noopener"
+          >Open directions in Google Maps</a
+        >
+      </div>
+
+      <div class="links">
+        <h3>All trail links</h3>
+        <a
+          class="btn"
+          href="https://www.alltrails.com/trail/us/california/backbone-trail-to-sandstone-peak-and-mishe-mokwa-trail-loop"
+          target="_blank"
+          rel="noopener"
+          >AllTrails loop map</a
+        >
+        <a
+          class="btn"
+          href="https://modernhiker.com/hike/mishe-mokwa-trail-to-tri-peaks-and-sandstone-peak/"
+          target="_blank"
+          rel="noopener"
+          >Modern Hiker guide</a
+        >
+        <a
+          class="btn"
+          href="https://www.hikespeak.com/trails/sandstone-peak/"
+          target="_blank"
+          rel="noopener"
+          >HikeSpeak guide</a
+        >
+        <a
+          class="btn"
+          href="https://www.hike-losangeles.com/uploads/2/1/7/0/21702472/sandstone_peak_trail_guide.pdf"
+          target="_blank"
+          rel="noopener"
+          >Hike LA trail guide (PDF)</a
+        >
+        <a
+          class="btn"
+          href="https://www.onxmaps.com/backcountry/trails/hiking/us/california/sandstone-peak-loop-x06pmo34j6ko"
+          target="_blank"
+          rel="noopener"
+          >onX loop map</a
+        >
+        <a
+          class="btn"
+          href="https://home.nps.gov/samo/planyourvisit/upload/CircleXRanch_2023.pdf"
+          target="_blank"
+          rel="noopener"
+          >NPS Circle X Ranch map (PDF)</a
+        >
+        <a
+          class="btn"
+          href="https://www.reddit.com/r/socalhiking/comments/1mjh7uq/sandstone_peak_sunrise_hike/"
+          target="_blank"
+          rel="noopener"
+          >Reddit sunrise thread</a
+        >
+      </div>
+    </section>
+
+    <section class="rv">
+      <h2>The money</h2>
+      <p class="lead">
+        Car window: Sat Dec 5, 11:20 pm to Sun Dec 6, 1:20 pm. Rough maximums
+        below, final numbers once the cars are booked.
+      </p>
+      <div class="money">
+        <div>
+          <small>Car rental, max, × 2 cars</small
+          ><b class="n" data-n="140">$140</b>$70 each
+        </div>
+        <div>
+          <small>Fuel, max</small><b class="n" data-n="60">$60</b>both cars
+        </div>
+        <div><small>Parking</small><b>$0</b>trailhead is free</div>
+        <div class="total">
+          <small>Your share</small><b class="n" data-n="20">~$20</b>split across
+          9–12 people
+        </div>
+      </div>
+      <p style="margin-top: 26px">
+        <a
+          class="btn"
+          href="https://www.sixt.com/betafunnel/#/offerlist?zen_pu_location=bc2a0ce6-2442-472d-bf66-7466eb20a6a0&zen_do_location=3eb7e4f3-2454-444b-b36a-6c14a9324bc1&zen_pu_title=Los%20Angeles%20Int%20Airport&zen_do_title=Los%20Angeles%20Int%20Airport&zen_pu_time=2026-12-05T23%3A20&zen_do_time=2026-12-06T13%3A20&zen_pu_branch_id=BRANCH%3A40352&zen_do_branch_id=BRANCH%3A40352&zen_offer_matrix_id=95b5ac48-6b40-44fe-afb7-d50a62b72c2e&zen_vehicle_type=car&zen_pickup_country_code=US&zen_resident_country_required=false&zen_point_of_sale=US"
+          >Rent on Sixt</a
+        >
+        <a
+          class="btn"
+          href="https://www.skyscanner.com/carhire/results/27536211/27536211/2026-12-05T23:20/2026-12-06T13:20/30"
+          >Compare on Skyscanner</a
+        >
+      </p>
+    </section>
+
+    <section class="rv">
+      <h2>Pack list</h2>
+      <p class="lead">
+        Tick off as you pack. Layer up, it’s cold before sunrise. Forgot
+        something the group needs? Add it below.
+      </p>
+      <div class="prog"><i id="bar"></i></div>
+      <div class="list" id="list"></div>
+      <div class="list" id="extras" style="margin-top: 10px"></div>
+      <div class="add">
+        <input
+          id="newItem"
+          maxlength="40"
+          placeholder="Add your own: speaker, hot cocoa, a hat…"
+          aria-label="Add a pack item"
+        /><button id="addBtn" type="button">Add item</button>
+      </div>
+      <p class="hint" id="hint"></p>
+    </section>
+
+    <footer>
+      See you at the top. 🌄<br />who’s cooking · Sandstone Peak sunrise · Dec 6
+    </footer>
+
+    <script>
+      // marquee
+      var w = "who’s cooking ✦ sunrise squad ✦ Sandstone Peak ✦ 6:00 am ✦ ",
+        m = "";
+      for (var k = 0; k < 12; k++) m += w;
+      document.getElementById("mq").textContent = m;
+      // countdown to 2:30 am Dec 6
+      var T = new Date(2026, 11, 6, 2, 30, 0).getTime();
+      function tick() {
+        var d = T - Date.now();
+        if (d <= 0) {
+          document.getElementById("cap").textContent =
+            "We’re rolling. Too late to back out.";
+          d = 0;
+        } else
+          document.getElementById("cap").textContent =
+            "Countdown to questionable decisions";
+        var s = Math.floor(d / 1000);
+        document.getElementById("cd").textContent = Math.floor(s / 86400);
+        document.getElementById("ch").textContent = Math.floor(
+          (s % 86400) / 3600,
+        );
+        document.getElementById("cm").textContent = Math.floor((s % 3600) / 60);
+        document.getElementById("cs").textContent = s % 60;
+      }
+      tick();
+      setInterval(tick, 1000);
+      // parallax sun/ridge
+      var sunEl = document.getElementById("sun"),
+        rg = document.querySelector(".ridge");
+      addEventListener(
+        "scroll",
+        function () {
+          var y = Math.min(scrollY, 700);
+          rg.style.transform = "translateY(" + y * 0.12 + "px)";
+          sunEl.style.marginBottom = -y * 0.25 + "px";
+        },
+        { passive: true },
+      );
+      // count-up money
+      var mio = new IntersectionObserver(
+        function (es) {
+          es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            mio.unobserve(e.target);
+            var el = e.target,
+              n = +el.dataset.n,
+              pre = el.textContent.indexOf("~") == 0 ? "~$" : "$",
+              t0 = performance.now();
+            (function f(t) {
+              var p = Math.min(1, (t - t0) / 1400);
+              el.textContent = pre + Math.round(n * (1 - Math.pow(1 - p, 3)));
+              if (p < 1) requestAnimationFrame(f);
+            })(t0);
+          });
+        },
+        { threshold: 0.6 },
+      );
+      document.querySelectorAll(".n").forEach(function (e) {
+        mio.observe(e);
+      });
+      // confetti at summit
+      var cv = document.getElementById("conf"),
+        cx = cv.getContext("2d"),
+        P = [],
+        fired = false;
+      function rs() {
+        cv.width = innerWidth;
+        cv.height = innerHeight;
+      }
+      rs();
+      addEventListener("resize", rs);
+      function boom() {
+        var cols = ["#ff6f8e", "#ffc15a", "#fff6c9", "#8fa8ff"];
+        for (var i = 0; i < 140; i++)
+          P.push({
+            x: innerWidth / 2,
+            y: innerHeight * 0.55,
+            vx: (Math.random() - 0.5) * 14,
+            vy: -Math.random() * 13 - 3,
+            c: cols[i % 4],
+            s: 4 + Math.random() * 5,
+            l: 1,
+          });
+        (function f() {
+          cx.clearRect(0, 0, cv.width, cv.height);
+          P.forEach(function (p) {
+            p.vy += 0.28;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.l -= 0.008;
+            cx.globalAlpha = Math.max(0, p.l);
+            cx.fillStyle = p.c;
+            cx.fillRect(p.x, p.y, p.s, p.s * 0.6);
+          });
+          P = P.filter(function (p) {
+            return p.l > 0;
+          });
+          if (P.length) requestAnimationFrame(f);
+          else cx.clearRect(0, 0, cv.width, cv.height);
+        })();
+      }
+      var topEl = document.getElementById("top");
+
+      // weather card
+      var wg = document.getElementById("wxg"),
+        wdv = document.getElementById("wxd"),
+        wsv = document.getElementById("wxsvg"),
+        $ = function (i) {
+          return document.getElementById(i);
+        };
+      var IC = {
+        sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+        cloud:
+          '<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/>',
+        rain: '<path d="M7 15h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 8a3.5 3.5 0 0 0 1 7z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/>',
+      };
+      function icon(c, z) {
+        var k =
+          c <= 1 ? "sun" : c <= 3 || c == 45 || c == 48 ? "cloud" : "rain";
+        return (
+          '<svg class="k-' +
+          k +
+          '" width="' +
+          z +
+          '" height="' +
+          z +
+          '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+          IC[k] +
+          "</svg>"
+        );
+      }
+      function wc(c, day) {
+        if (c == 0) return day ? "Sunny" : "Clear";
+        if (c == 1) return day ? "Mostly sunny" : "Mostly clear";
+        if (c == 2) return "Partly cloudy";
+        if (c == 3) return "Overcast";
+        if (c == 45 || c == 48) return "Foggy";
+        if (c >= 51 && c <= 57) return "Drizzle";
+        if (c >= 61 && c <= 67) return "Rain";
+        if (c >= 71 && c <= 77) return "Snow";
+        if (c >= 80 && c <= 82) return "Showers";
+        if (c >= 95) return "Thunderstorms";
+        return "Fair";
+      }
+      function vibe(c, g) {
+        if (c >= 51)
+          return "Wet weather possible. Check again before you leave.";
+        if (g >= 25) return "Clear but windy up top. Zip up and hold your hat.";
+        if (c <= 1) return "Clear skies. Perfect for chasing a sunrise.";
+        return "Mostly dry. Layers on, cameras ready.";
+      }
+      function curve(W) {
+        wg.querySelectorAll("span").forEach(function (x) {
+          x.remove();
+        });
+        wdv.textContent = "";
+        var v = W.map(function (d) {
+            return d[1];
+          }),
+          lo = Math.min.apply(null, v),
+          rng = Math.max(Math.max.apply(null, v) - lo, 4),
+          pt = W.map(function (d, i) {
+            return [(i + 0.5) * 100, 105 - ((d[1] - lo) / rng) * 50];
+          }),
+          dp = "M0 " + pt[0][1] + " L" + pt[0][0] + " " + pt[0][1];
+        for (var q = 1; q < pt.length; q++) {
+          var mx = (pt[q - 1][0] + pt[q][0]) / 2;
+          dp +=
+            " C" +
+            mx +
+            " " +
+            pt[q - 1][1] +
+            " " +
+            mx +
+            " " +
+            pt[q][1] +
+            " " +
+            pt[q][0] +
+            " " +
+            pt[q][1];
+        }
+        dp += " L700 " + pt[pt.length - 1][1];
+        wsv.innerHTML =
+          '<defs><linearGradient id="wgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc15a" stop-opacity=".28"/><stop offset="1" stop-color="#ffc15a" stop-opacity="0"/></linearGradient></defs><path d="' +
+          dp +
+          ' L700 130 L0 130 Z" fill="url(#wgr)"/><path d="' +
+          dp +
+          '" fill="none" stroke="#ffc15a" stroke-opacity=".9" stroke-width="2.5" vector-effect="non-scaling-stroke"/>';
+        W.forEach(function (d, i) {
+          var s = document.createElement("span");
+          s.textContent = d[1] + "\u00b0F";
+          s.style.left = ((i + 0.5) / 7) * 100 + "%";
+          s.style.top = pt[i][1] - 38 + "px";
+          wg.appendChild(s);
+          var c = document.createElement("div");
+          c.innerHTML = "<span>" + d[0] + "</span>" + icon(d[2], 22);
+          wdv.appendChild(c);
+        });
+      }
+      var HIKE = "2026-12-06",
+        got = false;
+      var HR = [
+        [3, "3 am", "Drive"],
+        [4, "4 am", "Trailhead"],
+        [6, "6 am", "Summit"],
+        [7, "7 am", "Sunrise"],
+      ];
+      function F(v) {
+        return v == null ? "--" : Math.round(v) + "°F";
+      }
+      function C(v) {
+        return v == null ? "--" : Math.round(((v - 32) * 5) / 9) + "°C";
+      }
+      function both(v) {
+        return F(v) + " / " + C(v);
+      }
+      function wind(v) {
+        return v == null
+          ? "--"
+          : Math.round(v) + " mph / " + Math.round(v * 1.609344) + " km/h";
+      }
+      function hikes(rows) {
+        $("wxh").innerHTML = rows
+          .map(function (r) {
+            return (
+              "<div><small>" +
+              r.at +
+              "</small><b>" +
+              F(r.t) +
+              "</b><i>" +
+              C(r.t) +
+              "</i><em>" +
+              r.name +
+              (r.t == null
+                ? ""
+                : "<br>Feels " +
+                  both(r.feel) +
+                  "<br>Gusts<br>" +
+                  wind(r.gust).replace(" / ", "<br>") +
+                  "<br>Rain " +
+                  (r.pop == null ? "--" : r.pop + "%")) +
+              "</em></div>"
+            );
+          })
+          .join("");
+      }
+      function status(on, msg) {
+        $("wxl").className = "live" + (on ? " on" : "");
+        $("wxlt").textContent = on ? "LIVE" : got ? "NOT UPDATING" : "OFFLINE";
+        $("wxsrc").textContent = msg;
+      }
+      // nothing is shown until real data arrives
+      $("wxn").textContent = "--";
+      $("wxc").textContent = "Fetching live weather";
+      $("wxi").innerHTML = "";
+      hikes(
+        HR.map(function (r) {
+          return { at: r[1], name: r[2], t: null };
+        }),
+      );
+      function show(j) {
+        var D = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+          d = j.daily,
+          H = j.hourly,
+          c = j.current,
+          i = Math.max(0, d.time.indexOf(HIKE)),
+          day = d.time[i],
+          rows = HR.map(function (r) {
+            var k = H.time.indexOf(day + "T" + ("0" + r[0]).slice(-2) + ":00"),
+              o = { at: r[1], name: r[2], t: null };
+            if (k >= 0) {
+              o.t = H.temperature_2m[k];
+              o.feel = H.apparent_temperature[k];
+              o.gust = H.wind_gusts_10m[k];
+              o.pop = H.precipitation_probability[k];
+            }
+            return o;
+          }),
+          g = Math.max.apply(
+            null,
+            rows.map(function (r) {
+              return r.gust || 0;
+            }),
+          ),
+          sr = d.sunrise[i].slice(11, 16).split(":"),
+          sh = +sr[0];
+        $("wxn").innerHTML =
+          F(c.temperature_2m) +
+          '<span class="c">' +
+          C(c.temperature_2m) +
+          "</span>";
+        $("wxc").textContent = "Right now: " + wc(c.weather_code, c.is_day);
+        $("wxi").innerHTML = icon(c.weather_code, 72);
+        $("wxg2").innerHTML = [
+          ["Feels like", both(c.apparent_temperature)],
+          ["Humidity", c.relative_humidity_2m + "%"],
+          ["Wind", wind(c.wind_speed_10m)],
+          ["Gusts", wind(c.wind_gusts_10m)],
+        ]
+          .map(function (x) {
+            return "<div><small>" + x[0] + "</small><b>" + x[1] + "</b></div>";
+          })
+          .join("");
+        $("wxv").textContent = "Hike day: " + vibe(d.weather_code[i], g);
+        $("wxd0").textContent = new Date(day + "T12:00:00").toLocaleDateString(
+          "en-US",
+          { weekday: "short", month: "short", day: "numeric" },
+        );
+        $("wxt").innerHTML =
+          "Low " +
+          both(d.temperature_2m_min[i]) +
+          "<br>High " +
+          both(d.temperature_2m_max[i]);
+        $("wxr").textContent =
+          (sh % 12 || 12) + ":" + sr[1] + (sh < 12 ? " am" : " pm");
+        hikes(rows);
+        curve(
+          d.time.map(function (t, n) {
+            return [
+              D[new Date(t + "T12:00:00").getDay()],
+              Math.round(d.temperature_2m_max[n]),
+              d.weather_code[n],
+            ];
+          }),
+        );
+        [].forEach.call(wdv.children, function (el, n) {
+          var x = document.createElement("small");
+          x.textContent = C(d.temperature_2m_max[n]);
+          el.appendChild(x);
+        });
+      }
+      function loadWx() {
+        var u =
+          "https://api.open-meteo.com/v1/forecast?latitude=34.1228&longitude=-118.9339&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,weather_code,is_day&hourly=temperature_2m,apparent_temperature,precipitation_probability,wind_gusts_10m&daily=temperature_2m_max,temperature_2m_min,weather_code,sunrise&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FLos_Angeles&forecast_days=7";
+        fetch(u, { cache: "no-store" })
+          .then(function (r) {
+            if (!r.ok) throw 0;
+            return r.json();
+          })
+          .then(function (j) {
+            show(j);
+            got = true;
+            status(
+              true,
+              "Live from Open-Meteo, updated " +
+                new Date().toLocaleTimeString("en-US", {
+                  hour: "numeric",
+                  minute: "2-digit",
+                }) +
+                ". Refreshes every 10 minutes. The 7-day line shows daily highs.",
+            );
+          })
+          .catch(function () {
+            status(
+              false,
+              got
+                ? "Could not refresh. Showing the last live reading."
+                : "Could not reach the weather service. No readings to show.",
+            );
+            if (!got) $("wxc").textContent = "Weather unavailable";
+          });
+      }
+      loadWx();
+      setInterval(loadWx, 600000);
+      // bubbles
+      var bb = document.getElementById("bubbles"),
+        bc = ["#ff6f8e", "#ffc15a", "#8fa8ff", "#b58cff", "#5be3c4"];
+      for (var b = 0; b < 14; b++) {
+        var e = document.createElement("i"),
+          sz = 34 + Math.random() * 44,
+          sd = b % 2,
+          cl = bc[b % 5];
+        e.className = "bub";
+        e.style.width = e.style.height = sz + "px";
+        e.style[sd ? "right" : "left"] = -sz * 0.55 + "px";
+        e.style.background =
+          "radial-gradient(circle at 32% 30%,rgba(255,255,255,.75)," +
+          cl +
+          " 45%,rgba(0,0,0,0) 72%)";
+        e.style.setProperty("--d", 16 + Math.random() * 16 + "s");
+        e.style.setProperty("--dl", -Math.random() * 30 + "s");
+        e.style.setProperty(
+          "--sw",
+          (sd ? -1 : 1) * (20 + Math.random() * 40) + "px",
+        );
+        bb.appendChild(e);
+      }
+      // stars
+      var st = document.getElementById("stars"),
+        h = "";
+      for (var i = 0; i < 90; i++)
+        h +=
+          '<i style="left:' +
+          Math.random() * 100 +
+          "%;top:" +
+          Math.random() * 60 +
+          "%;animation-delay:" +
+          Math.random() * 3 +
+          's"></i>';
+      st.innerHTML = h;
+      // checklist
+      var items = [
+        "Flashlights / headlamps",
+        "Trash bags",
+        "Tissues",
+        "Water",
+        "Electrolytes",
+        "Protein bars / snacks",
+        "First aid",
+        "Jackets, layer up",
+        "Power banks",
+        "Sunscreen",
+        "ID",
+        "Caps / sunglasses",
+      ];
+      var L = document.getElementById("list"),
+        bar = document.getElementById("bar");
+      items.forEach(function (t, i) {
+        var l = document.createElement("label");
+        l.innerHTML =
+          '<input type="checkbox" id="c' +
+          i +
+          '"><span>' +
+          t +
+          (i === 0
+            ? ' <a href="https://www.amazon.com/dp/B073VZZKK5" target="_blank" rel="noopener" style="color:var(--sun);margin-left:6px">get the torch</a>'
+            : "") +
+          "</span>";
+        L.appendChild(l);
+      });
+      function upd() {
+        var A = document.querySelectorAll(".list input").length,
+          n = document.querySelectorAll(".list input:checked").length;
+        bar.style.width = (A ? (n / A) * 100 : 0) + "%";
+      }
+      var X = document.getElementById("extras"),
+        hint = document.getElementById("hint"),
+        shared = [],
+        locals = [],
+        ck = {},
+        dbc = null;
+      function rend() {
+        X.textContent = "";
+        shared.concat(locals).forEach(function (o) {
+          var l = document.createElement("label"),
+            i = document.createElement("input"),
+            s = document.createElement("span");
+          i.type = "checkbox";
+          i.checked = !!ck[o.id];
+          i.onchange = function () {
+            ck[o.id] = i.checked;
+            upd();
+          };
+          s.textContent = o.t;
+          l.appendChild(i);
+          l.appendChild(s);
+          X.appendChild(l);
+        });
+        upd();
+      }
+      function addItem() {
+        var inp = document.getElementById("newItem"),
+          t = inp.value.trim().slice(0, 40);
+        if (!t) return;
+        inp.value = "";
+        function loc(msg) {
+          locals.push({ id: "l" + locals.length, t: t });
+          hint.textContent = msg;
+          rend();
+        }
+        if (dbc) {
+          dbc
+            .collection("pack")
+            .add({ t: t, at: Date.now() })
+            .then(function () {
+              hint.textContent = "Added for the whole gang.";
+            })
+            .catch(function () {
+              loc(
+                "Saved on your screen only. Ask for edit access to share it with the group.",
+              );
+            });
+        } else
+          loc(
+            "Saved on your screen only. Open the link signed in to share items with the group.",
+          );
+      }
+      document.getElementById("addBtn").onclick = addItem;
+      document
+        .getElementById("newItem")
+        .addEventListener("keydown", function (e) {
+          if (e.key === "Enter") addItem();
+        });
+      try {
+        if (window.claude && claude.use)
+          claude
+            .use("db")
+            .then(function (d) {
+              if (!d) return;
+              dbc = d;
+              d.collection("pack")
+                .orderBy("at")
+                .onSnapshot(
+                  function (s) {
+                    shared = s.docs.map(function (x) {
+                      var v = x.data() || {};
+                      return { id: x.id, t: String(v.t || "").slice(0, 40) };
+                    });
+                    rend();
+                  },
+                  function () {},
+                );
+            })
+            .catch(function () {});
+      } catch (e) {}
+      L.addEventListener("change", upd);
+      // reveal + loop draw
+      ["p1", "p2"].forEach(function (id) {
+        var p = document.getElementById(id),
+          l = Math.ceil(p.getTotalLength());
+        p.style.setProperty("--len", l);
+      });
+      var io = new IntersectionObserver(
+        function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              if (e.target.id === "loopsec") e.target.classList.add("go");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.2 },
+      );
+      document.querySelectorAll(".rv").forEach(function (e) {
+        io.observe(e);
+      });
+      // road scroll
+      var road = document.getElementById("road"),
+        fill = document.getElementById("fill"),
+        car = document.getElementById("car"),
+        stops = road.querySelectorAll(".stop");
+      function scr() {
+        var r = road.getBoundingClientRect(),
+          vh = window.innerHeight,
+          p = Math.min(1, Math.max(0, (vh * 0.6 - r.top) / r.height)),
+          y = p * r.height;
+        fill.style.height = y + "px";
+        car.style.top = Math.min(y, r.height - 30) + "px";
+        stops.forEach(function (s) {
+          s.classList.toggle("on", s.getBoundingClientRect().top < vh * 0.6);
+        });
+      }
+      addEventListener("scroll", scr, { passive: true });
+      addEventListener("resize", scr);
+      scr();
+    </script>
+  </body>
+</html>
